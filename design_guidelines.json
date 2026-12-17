@@ -1,0 +1,129 @@
+{
+  "project_name": "Dicionário & Gerador de Acordes para Violão",
+  "theme": "light",
+  "archetype": "ARCHETYPE 4: SWISS & HIGH-CONTRAST (Minimalist Acoustic Luthiery / Print Sheet Music Precision)",
+  "entry_surfaces": {
+    "/": "single-page chord lookup & fretboard tool — search & transpose controls top, main high-contrast SVG diagram center-left, alternative voicings grid right"
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#FAFAFA",
+        "on_bg": "#121212",
+        "on_bg_muted": "#525252",
+        "roles": {
+          "link": "#121212",
+          "error": "#B91C1C",
+          "success": "#15803D"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#121212",
+        "on_bg_muted": "#525252"
+      },
+      {
+        "name": "diagram_fretboard",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#000000",
+        "on_bg_muted": "#404040"
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#121212",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#D4D4D4"
+      },
+      {
+        "name": "badge_root",
+        "kind": "solid",
+        "bg": "#121212",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#E5E5E5"
+      },
+      {
+        "name": "badge_variation",
+        "kind": "solid",
+        "bg": "#F5F5F5",
+        "on_bg": "#121212",
+        "on_bg_muted": "#525252"
+      }
+    ],
+    "accent": "#000000",
+    "on_accent": "#FFFFFF"
+  },
+  "typography": {
+    "heading_font": "Space Grotesk Variable",
+    "body_font": "Plus Jakarta Sans Variable",
+    "mono_font": "JetBrains Mono Variable",
+    "import_statement": "@import \"@fontsource-variable/space-grotesk\";\n@import \"@fontsource-variable/plus-jakarta-sans\";\n@import \"@fontsource-variable/jetbrains-mono\";",
+    "scale_px": {
+      "display": 48,
+      "h1": 36,
+      "h2": 28,
+      "h3": 20,
+      "body": 16,
+      "caption": 14
+    }
+  },
+  "visual_enhancers": {
+    "style": "Clean Swiss Editorial / Songbook Print Aesthetics (White paper, crisp 1.5px/2px black lines, pure black dots with white finger numbers, subtle 1px border cards, zero tech-gradients)",
+    "borders": "1px solid #E5E5E5",
+    "shadows": "sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+    "radius": "rounded-lg (8px max for modern clean instrument feel)"
+  },
+  "layouts_and_grids": {
+    "structure": "Single-page responsive guitar chord tool with header brand + tuning indicator, search & transpose bar, quick-root & chord-type chips, hero active chord inspector with high-resolution SVG diagram, and a multi-position voicings gallery (braço do violão / posições ao longo do braço).",
+    "main_grid": "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start",
+    "left_column": "lg:col-span-5 space-y-6 (Hero Chord Diagram SVG + Audio/Strum simulation preview + Formula/Notes details)",
+    "right_column": "lg:col-span-7 space-y-6 (Variações / Outras Formas de Montar no Braço com grid de mini diagramas SVGs interativos)"
+  },
+  "svg_chord_diagram_spec": {
+    "tuning": "Standard EADGBE (E2, A2, D3, G3, B3, E4)",
+    "strings_count": 6,
+    "frets_displayed": 5,
+    "elements": {
+      "nut": "Thick solid line (4px black) when chord is in fret 1 (open position), otherwise regular fret wire with starting fret number (e.g. '3ª casa' or '5ª')",
+      "strings": "Vertical lines with gauge weighting (Low E string 2.2px, High E string 1.0px)",
+      "frets": "Horizontal lines 1.5px solid black",
+      "fret_markers": "Crisp black circles (#000000) with white bold finger numbers (1: Indicador, 2: Médio, 3: Anelar, 4: Mínimo)",
+      "barre": "Rounded pill spanning from lowest to highest barred string with finger number '1'",
+      "open_muted_markers": "'O' for open strings above nut, 'X' for muted strings",
+      "bottom_labels": "String note name and pitch degree (Tônica, 3M, 5J, 7M etc.)"
+    }
+  },
+  "key_features_pt_br": [
+    "Busca inteligente de acordes com sugestão rápida (ex: C, C#m7, D7M, F#m7(b5), G/B, Bb9, Asus4, Bdim, etc.)",
+    "Visualização do Acorde Principal em SVG nítido em preto e branco de alta precisão",
+    "Gerador Algorítmico de Múltiplas Posições (Gera todas as variações viáveis no braço EADGBE com cálculo de dedilhado e pestana)",
+    "Transposição de Tonalidade (+1 / -1 semitom) com botões táteis e atalhos rápidos",
+    "Dicionário Rápido de Tonalidades e Graus Harmônicos",
+    "Tocar Som do Acorde (Síntese Web Audio API pura de cordas de violão de nylon/aço sem libs pesadas externas)",
+    "Seletor de Dedilhado/Fórmula (Notas que compõem o acorde, intervalos, cordas tocadas vs abafadas)",
+    "Opção de Modo Canhoto (Inversão horizontal do diagrama) e Exportar/Copiar SVG ou Imagem do Acorde"
+  ],
+  "motion": {
+    "transitions": "transition-colors duration-150 ease-out, transition-transform duration-150 ease-out",
+    "interactive_hover": "hover:border-black active:scale-[0.98]",
+    "tabs_and_selection": "instant tactile feedback for fast musicians"
+  },
+  "accessibility": {
+    "contrast": "Exceeds WCAG AAA with #000000 on #FFFFFF (21:1 ratio)",
+    "aria_labels": "All chord diagrams have aria-label describing strings, frets, and fingerings in Portuguese",
+    "keyboard_navigation": "Full arrow key support for cycling through chord voicings and transpositions",
+    "data_testid_convention": "All inputs, buttons, diagram nodes, and transposition controls have descriptive kebab-case data-testid attributes"
+  },
+  "instructions_to_main_agent": [
+    "Implement the algorithmic chord calculation logic in TypeScript directly in frontend/src/lib/chordEngine.ts (calculating notes, intervals, fingerings, barre detection, fret offsets, and realistic playability filters).",
+    "Implement Web Audio acoustic guitar chord strum synth in frontend/src/lib/audioSynth.ts using standard Web Audio API oscillator/karplus-strong harmonics.",
+    "Build the primary SVG component @/components/ChordDiagram.tsx that renders strings, frets, nut, barre, dots, finger numbers, and mute/open symbols cleanly with data-testid attributes.",
+    "Support Portuguese UI nomenclature ('Tônica', 'Pestana', '3ª casa', 'Afinação Padrão: Mi Lá Ré Sol Si Mi', 'Transpor Tom', 'Dedilhado').",
+    "Keep background pure crisp white (#FAFAFA / #FFFFFF) with stark black lines and numbers per the user requirement."
+  ]
+}
