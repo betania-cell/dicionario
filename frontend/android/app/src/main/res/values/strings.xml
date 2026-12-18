@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Acordes de Violão</string>
+    <string name="title_activity_main">Acordes de Violão</string>
+    <string name="package_name">com.acordes.violao</string>
+    <string name="custom_url_scheme">com.acordes.violao</string>
+</resources>
