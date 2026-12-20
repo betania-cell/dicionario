@@ -21,6 +21,17 @@ No Android Studio: conecte o celular (com "Depuração USB" ligada) e clique em 
 Android Studio → **Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
 O arquivo fica em `android/app/build/outputs/apk/debug/app-debug.apk` — mande para o celular e instale.
 
+## Gerar APK pelo GitHub Actions (sem Android Studio no computador)
+O repositório também possui o workflow **Build Android APK** em `.github/workflows/build-android.yml`.
+Ele compila o APK de depuração na infraestrutura do GitHub. Para iniciar manualmente:
+1. Abra a aba **Actions** do repositório no GitHub.
+2. Selecione **Build Android APK**.
+3. Clique em **Run workflow** e confirme a branch `main`.
+4. Quando a execução terminar com sucesso, abra a execução e baixe o artefato **acordes-de-violao-debug-apk**.
+5. Extraia o ZIP e transfira `app-debug.apk` para o celular.
+
+O APK de depuração é destinado a testes e instalação direta; não é o pacote assinado de publicação na Play Store.
+
 ## Publicar na Play Store
 1. Android Studio → **Build → Generate Signed App Bundle / APK** → *Android App Bundle* → crie uma chave (guarde o arquivo e a senha — sem ela não dá para atualizar o app).
 2. Crie uma conta em [Google Play Console](https://play.google.com/console) (taxa única de US$ 25).
